@@ -10,11 +10,10 @@
 }
 
 body {
-  /* Facebook 官方字体栈 */
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
                Helvetica, Arial, sans-serif;
-  background-color: #F0F2F5; /* Facebook 背景灰 */
-  color: #050505; /* Facebook 主文字色 */
+  background-color: #F0F2F5;
+  color: #050505;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -85,15 +84,81 @@ body {
   }
 }
 
-/* 波纹效果 - 按钮点击 */
-@keyframes meta-ripple {
+/* 新增：涟漪效果动画 */
+@keyframes ripple {
   0% {
-    transform: scale(0);
-    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.6;
   }
   100% {
-    transform: scale(2.5);
+    transform: translate(-50%, -50%) scale(4);
     opacity: 0;
+  }
+}
+
+/* 新增：缩放进入动画 */
+@keyframes scale-in {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 新增：弹性进入动画 */
+@keyframes bounce-in {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 新增：慢速脉冲 */
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* 新增：慢速旋转 */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 新增：抖动动画 */
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    transform: translateX(-2px);
+  }
+  20%, 40%, 60%, 80% {
+    transform: translateX(2px);
   }
 }
 
@@ -112,6 +177,30 @@ body {
 
 .animate-meta-pulse {
   animation: meta-pulse 2s ease-in-out infinite;
+}
+
+.animate-ripple {
+  animation: ripple 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-scale-in {
+  animation: scale-in 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-bounce-in {
+  animation: bounce-in 500ms cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+.animate-shake {
+  animation: shake 500ms cubic-bezier(0.36, 0.07, 0.19, 0.97);
 }
 
 /* === Meta 颜色变量 === */
@@ -177,7 +266,7 @@ input::placeholder {
   transition-property: background-color, border-color, color, fill, stroke,
                       opacity, box-shadow, transform;
   transition-timing-function: cubic-bezier(0.08, 0.52, 0.52, 1);
-  transition-duration: 200ms;
+  transition-duration: 150ms;
 }
 
 /* === Meta Typography === */
@@ -225,7 +314,10 @@ input::placeholder {
 /* === 硬件加速 === */
 button,
 .animate-meta-slide-up,
-.animate-meta-fade-in {
+.animate-meta-fade-in,
+.animate-ripple,
+.animate-scale-in,
+.animate-bounce-in {
   will-change: transform, opacity;
   transform: translateZ(0);
   backface-visibility: hidden;
@@ -247,7 +339,7 @@ input:focus-visible {
 /* === 自定义工具类 === */
 .meta-card {
   background: var(--meta-bg-primary);
-  border-radius: 8px;
+  border-radius: 12px;
   box-shadow: var(--meta-shadow-1);
 }
 
@@ -292,4 +384,40 @@ input:focus-visible {
   button {
     display: none;
   }
+}
+
+/* === 新增：渐变背景动画 === */
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+/* === 新增：平滑滚动 === */
+html {
+  scroll-behavior: smooth;
+}
+
+/* === 新增：优化移动端滚动 === */
+@supports (-webkit-overflow-scrolling: touch) {
+  .overflow-y-auto,
+  .overflow-scroll {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* === 新增：防止文本选择（特定元素） === */
+.no-select {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
 }
